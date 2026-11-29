@@ -198,6 +198,7 @@ const storyHtml = loaded.storyMarkdown ? await marked.parse(loaded.storyMarkdown
       maxZoom: 19,
       attribution: '© OpenStreetMap contributors',
     }).addTo(map);
+    L.control.scale({ imperial: false }).addTo(map);
 
     const latlngs = waypoints.map((w) => [w.lat, w.lng]);
     L.polyline(latlngs, {
@@ -218,6 +219,7 @@ const storyHtml = loaded.storyMarkdown ? await marked.parse(loaded.storyMarkdown
         fillOpacity: 0.95,
       }).addTo(map);
 
+      marker.bindTooltip(`${idx + 1}. ${wp.name}`, { direction: 'top', offset: [0, -6] });
       const summary = wp.spotSummary ? `<p style="margin:6px 0 0;font-size:12px;">${wp.spotSummary}</p>` : '';
       marker.bindPopup(
         `<div style="min-width:180px;"><strong>${idx + 1}. ${wp.name}</strong>${summary}</div>`,
