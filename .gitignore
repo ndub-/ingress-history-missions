@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.local
+.playwright-profile/
+missions/_discover/
+packages/site/public/missions/
+*.log
+.DS_Store

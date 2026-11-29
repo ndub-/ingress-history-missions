@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout
+  title="もうひとつの歩き方（Ingress バナーミッション） | 歴史さんぽ帖"
+  description="散歩好き・歴史好きのための、位置情報ゲーム Ingress の連作ミッション（バナー）という楽しみ方のご紹介。"
+>
+  <article class="container about-page">
+    <p class="kicker">ANOTHER WAY TO WALK</p>
+    <h1>いつもの歴史さんぽに、<br />ちいさな「集める楽しみ」を。</h1>
+    <p class="lead">
+      街角の小さな道祖神、古い商店の軒先に掲げられた説明板、路地裏の小さな稲荷神社。<br />
+      散歩が好きでよく歩いていると、思いがけない場所で土地の記憶に出会うことがあります。
+    </p>
+
+    <div class="card">
+      <h2>「Ingress（イングレス）」という散歩の相棒</h2>
+      <p>
+        Ingress は、現実の地図の上を歩いて楽しむ無料の位置情報ゲームです。
+        街中の史跡・寺社・彫刻・歴史案内板などが「ポータル」として登録されており、
+        スマホ片手に歩いているだけでも「こんなところに史跡があったのか」という発見があります。
+      </p>
+      <p>
+        激しい対戦をしなくても、<strong>「ミッション」と呼ばれるスタンプラリー機能</strong>だけを使って、
+        歴史散歩のガイド代わりに楽しむプレイヤーもたくさんいます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>御朱印帳のように並ぶ「バナーミッション」</h2>
+      <p>
+        ミッションを 6 個（または 12 個）連続してクリアすると、アプリのプロフィール画面に
+        <strong>メダルが横に並んで 1 枚の大きな絵（バナーアート）</strong>が完成します。
+      </p>
+      <p>
+        このサイト「歴史さんぽ帖」のコースも、歩いて歴史を味わうだけで完結しつつ、
+        希望する方は Ingress のバナーミッションとして美しいメダルを集められるように設計しています。
+        基本は各地点でボタンを1回タップ（Hack）するだけなので、散歩のペースを乱さず楽しめます。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>気になったら、次の散歩からゆるく試せます</h2>
+      <ol>
+        <li>スマートフォンに公式アプリ「Ingress」をインストール（基本無料・広告なし）。</li>
+        <li>各コース詳細ページの下部にある <strong>Bannergress</strong> リンクから、スタート地点を確認。</li>
+        <li>アプリ内の「ミッション」タブから <code>[1/6]</code> を選んで、あとは普段通り散歩するだけ。</li>
+      </ol>
+      <p class="note">
+        もちろん、アプリを使わず本サイトの地図と記事だけを見ながら歩くのも大歓迎です。
+        あなたのペースで、流山や東京の小さな歴史旅を楽しんでください。
+      </p>
+    </div>
+
+    <p class="back-link">
+      <a href={`${base}/`}>← コース一覧へ戻る</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  .about-page {
+    max-width: 760px;
+    padding-top: 48px;
+  }
+
+  .kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: var(--moss);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin-bottom: 18px;
+  }
+
+  .lead {
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    margin-bottom: 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .card p,
+  .card li {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .card ol {
+    padding-left: 20px;
+  }
+
+  .card li {
+    margin-bottom: 8px;
+  }
+
+  .note {
+    margin-top: 14px;
+    color: var(--ink-muted) !important;
+    font-size: 0.88rem !important;
+  }
+
+  .back-link {
+    margin-top: 32px;
+    font-weight: 600;
+  }
+</style>

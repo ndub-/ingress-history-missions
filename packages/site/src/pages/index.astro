@@ -1,0 +1,378 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  estimateWalkingDistanceKm,
+  estimateWalkingMinutes,
+  findRepoRoot,
+  loadAllMissions,
+} from '@ihm/core';
+
+const repoRoot = findRepoRoot();
+const loadedMissions = loadAllMissions(repoRoot);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const courses = loadedMissions.map((item) => {
+  const m = item.mission;
+  return {
+    slug: m.slug,
+    title: m.title,
+    subtitle: m.subtitle,
+    areaLabel: m.areaLabel,
+    startStation: m.startStation,
+    endStation: m.endStation,
+    eras: m.eras,
+    themes: m.themes,
+    summary: m.summary,
+    bannerCount: m.bannerCount,
+    status: m.status,
+    distanceKm: estimateWalkingDistanceKm(m),
+    minutes: estimateWalkingMinutes(m),
+    hasPreview: item.hasPreview,
+    hasRawBanner: item.hasRawBanner,
+  };
+});
+
+const allEras = Array.from(new Set(courses.flatMap((c) => c.eras)));
+---
+
+<Layout title="歴史さんぽ帖 — 流山・東京まち歩きガイド">
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-kicker">HISTORICAL WALKING GUIDE</p>
+      <h1>歩いて、読んで、<br />江戸と明治をたどる。</h1>
+      <p class="hero-lead">
+        流山からつくばエクスプレス、大江戸線、丸の内線へ。<br />
+        いつもの通勤路や、ちょっと足を延ばした先にある「2〜6kmの小さな歴史さんぽ」を集めました。<br />
+        古地図を片手に歩くように、街角に残る物語をめぐってみませんか。
+      </p>
+    </div>
+  </section>
+
+  <section class="container courses-section">
+    <div class="section-header">
+      <div>
+        <h2>歴史まち歩きコース</h2>
+        <p class="section-sub">駅から歩いて1〜2時間。一筆書きで巡れる散策ルートを紹介しています。</p>
+      </div>
+      {allEras.length > 0 && (
+        <div class="filter-bar" id="era-filters">
+          <button class="filter-btn active" data-era="all">すべて</button>
+          {allEras.map((era) => (
+            <button class="filter-btn" data-era={era}>{era}</button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="course-grid" id="course-grid">
+      {courses.map((course) => (
+        <article
+          class="course-card"
+          data-eras={course.eras.join(',')}
+        >
+          <a href={`${base}/courses/${course.slug}`} class="card-link">
+            <div class="card-visual">
+              {course.hasPreview ? (
+                <img
+                  src={`${base}/missions/${course.slug}/preview.png`}
+                  alt={`${course.title} のバナーアート`}
+                  loading="lazy"
+                />
+              ) : course.hasRawBanner ? (
+                <img
+                  src={`${base}/missions/${course.slug}/banner-raw.png`}
+                  alt={`${course.title} のイメージ`}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="card-placeholder">歴史さんぽコース</div>
+              )}
+              <span class="card-area-badge">{course.areaLabel}</span>
+            </div>
+
+            <div class="card-body">
+              <div class="card-tags">
+                {course.eras.map((era) => <span class="tag tag-era">{era}</span>)}
+                {course.themes.slice(0, 3).map((theme) => <span class="tag tag-theme">{theme}</span>)}
+              </div>
+              <h3>{course.title}</h3>
+              <p class="card-subtitle">{course.subtitle}</p>
+              <p class="card-summary">{course.summary}</p>
+
+              <dl class="card-specs">
+                <div>
+                  <dt>発着</dt>
+                  <dd>{course.startStation} → {course.endStation}</dd>
+                </div>
+                <div>
+                  <dt>距離 / 目安</dt>
+                  <dd>約 {course.distanceKm} km / 約 {course.minutes} 分</dd>
+                </div>
+              </dl>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container gentle-callout">
+    <div class="callout-box">
+      <div class="callout-text">
+        <p class="callout-kicker">WALK & COLLECT</p>
+        <h2>歩いた記録を、一枚の絵（デジタルメダル）に。</h2>
+        <p>
+          このサイトで紹介している散策コースは、普通に地図を見ながら歩くだけでも十分に楽しめます。
+          もし「歩いた証を御朱印のように集めたい」「街角の小さな史跡や記念碑をもっと見つけたい」と思ったら、
+          位置情報ゲーム<strong>「Ingress」</strong>の連作メダル（バナーミッション）として歩く楽しみ方もあります。
+        </p>
+        <a href={`${base}/about-ingress`} class="callout-link">もうひとつの歩き方を見てみる →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.course-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.era ?? 'all';
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      cards.forEach((card) => {
+        const eras = (card.dataset.eras ?? '').split(',');
+        const show = selected === 'all' || eras.includes(selected);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, #f3ede2 0%, #faf7f2 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 0 56px;
+  }
+
+  .hero-inner {
+    max-width: 780px;
+  }
+
+  .hero-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: var(--vermilion);
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0 0 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-lead {
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    margin: 0;
+  }
+
+  .courses-section {
+    padding-top: 52px;
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--indigo);
+    color: #fff;
+    border-color: var(--indigo);
+  }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(30, 58, 95, 0.1);
+  }
+
+  .card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none !important;
+  }
+
+  .card-visual {
+    position: relative;
+    background: #161b26;
+    aspect-ratio: 16 / 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-area-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(22, 27, 38, 0.82);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .card-body h3 {
+    font-size: 1.25rem;
+    margin: 0 0 4px;
+  }
+
+  .card-subtitle {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    color: var(--moss);
+    font-weight: 500;
+  }
+
+  .card-summary {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+
+  .card-specs dt {
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+  }
+
+  .card-specs dd {
+    margin: 2px 0 0;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .gentle-callout {
+    margin-top: 64px;
+  }
+
+  .callout-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--moss);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .callout-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: var(--moss);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .callout-box h2 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+
+  .callout-box p {
+    margin: 0 0 14px;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .callout-link {
+    font-weight: 700;
+    color: var(--vermilion);
+    font-size: 0.94rem;
+  }
+</style>

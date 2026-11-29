@@ -1,0 +1,24 @@
+{
+  "name": "ingress-history-missions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:core": "npm --workspace=@ihm/core run build",
+    "build:cli": "npm --workspace=@ihm/cli run build",
+    "build:site": "npm --workspace=@ihm/site run build",
+    "build": "npm run build:core && npm run build:cli && npm run build:site",
+    "mission": "npm --workspace=@ihm/cli run cli --",
+    "mission:status": "npm --workspace=@ihm/cli run cli -- status",
+    "mission:validate": "npm --workspace=@ihm/cli run cli -- validate",
+    "mission:discover": "npm --workspace=@ihm/cli run cli -- discover",
+    "mission:slice": "npm --workspace=@ihm/cli run cli -- slice",
+    "mission:creator": "npm --workspace=@ihm/cli run cli -- creator",
+    "mission:bannergress": "npm --workspace=@ihm/cli run cli -- bannergress",
+    "site:dev": "npm --workspace=@ihm/site run dev",
+    "site:preview": "npm --workspace=@ihm/site run preview"
+  }
+}

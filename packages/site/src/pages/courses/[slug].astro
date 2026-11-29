@@ -1,0 +1,521 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { marked } from 'marked';
+import {
+  estimateWalkingDistanceKm,
+  estimateWalkingMinutes,
+  findRepoRoot,
+  flattenWaypoints,
+  loadAllMissions,
+  type LoadedMission,
+} from '@ihm/core';
+
+export async function getStaticPaths() {
+  const repoRoot = findRepoRoot();
+  const all = loadAllMissions(repoRoot);
+  return all.map((loaded) => ({
+    params: { slug: loaded.mission.slug },
+    props: { loaded },
+  }));
+}
+
+interface Props {
+  loaded: LoadedMission;
+}
+
+const { loaded } = Astro.props;
+const m = loaded.mission;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const distanceKm = estimateWalkingDistanceKm(m);
+const minutes = estimateWalkingMinutes(m);
+const allWaypoints = flattenWaypoints(m);
+const highlightSpots = allWaypoints.filter((w) => w.isHighlight);
+const sortedSubs = [...m.missions].sort((a, b) => a.order - b.order);
+const storyHtml = loaded.storyMarkdown ? await marked.parse(loaded.storyMarkdown) : '';
+---
+
+<Layout title={`${m.title} | 歴史さんぽ帖`} description={m.summary}>
+  <article class="course-page">
+    <header class="course-hero">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href={`${base}/`}>歴史さんぽ帖</a> / <span>{m.areaLabel}</span>
+        </p>
+        <div class="hero-tags">
+          {m.eras.map((era) => <span class="tag tag-era">{era}</span>)}
+          {m.themes.map((theme) => <span class="tag tag-theme">{theme}</span>)}
+        </div>
+        <h1>{m.title}</h1>
+        <p class="course-subtitle">{m.subtitle}</p>
+        <p class="course-lead">{m.summary}</p>
+
+        <dl class="spec-strip">
+          <div>
+            <dt>発着駅</dt>
+            <dd>{m.startStation} → {m.endStation}</dd>
+          </div>
+          <div>
+            <dt>推定歩行距離</dt>
+            <dd>約 {distanceKm} km</dd>
+          </div>
+          <div>
+            <dt>所要時間の目安</dt>
+            <dd>約 {minutes} 分（見学含む）</dd>
+          </div>
+          <div>
+            <dt>主な見どころ</dt>
+            <dd>{highlightSpots.length} スポット（全 {allWaypoints.length} 地点）</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="container section-block">
+      <h2>散策ルート地図</h2>
+      <p class="section-note">
+        朱色のピンが主な歴史スポットです。ピンをクリックすると見どころの解説が表示されます。
+      </p>
+      <div id="walk-map" class="walk-map" data-waypoints={JSON.stringify(allWaypoints)}></div>
+    </section>
+
+    {storyHtml && (
+      <section class="container section-block">
+        <div class="story-card">
+          <div class="story-content" set:html={storyHtml} />
+        </div>
+      </section>
+    )}
+
+    <section class="container section-block">
+      <h2>コース上の主な歴史スポット</h2>
+      <div class="spots-grid">
+        {highlightSpots.map((spot, index) => (
+          <div class="spot-card">
+            <div class="spot-num">{String(index + 1).padStart(2, '0')}</div>
+            <div class="spot-body">
+              <div class="spot-head">
+                <h3>{spot.name}</h3>
+                {spot.era && <span class="tag tag-era">{spot.era}</span>}
+              </div>
+              {spot.spotSummary && <p>{spot.spotSummary}</p>}
+              <p class="spot-coord">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google マップで場所を見る ↗
+                </a>
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {m.walkingTips.length > 0 && (
+      <section class="container section-block">
+        <div class="tips-box">
+          <h3>歩き方のヒント</h3>
+          <ul>
+            {m.walkingTips.map((tip) => <li>{tip}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="container section-block ingress-section">
+      <div class="ingress-card">
+        <p class="ingress-kicker">OPTIONAL: DIGITAL MEDAL COLLECTION</p>
+        <h2>このコースを「デジタルメダル」として集める楽しみ方</h2>
+        <p class="ingress-intro">
+          上記のルートは地図だけで歩いても十分楽しめますが、位置情報ゲーム<strong>「Ingress」</strong>の連作ミッション（{m.bannerCount}連バナー）としても設計しています。
+          順番に街角の史跡や名所をめぐると、プロフィール画面に下のような一枚の絵が完成します。
+        </p>
+
+        {loaded.hasPreview && (
+          <figure class="banner-preview">
+            <img
+              src={`${base}/missions/${m.slug}/preview.png`}
+              alt={`${m.title} 完成バナーメダルプレビュー`}
+            />
+            {m.bannerArtCaption && <figcaption>{m.bannerArtCaption}</figcaption>}
+          </figure>
+        )}
+
+        <details class="mission-list-details">
+          <summary>全 {m.bannerCount} ミッションの構成を見る（Ingress プレイヤー向け）</summary>
+          <ol class="sub-mission-list">
+            {sortedSubs.map((sub) => (
+              <li>
+                <strong>{sub.title}</strong>
+                <span>{sub.description}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+
+        <div class="ingress-actions">
+          {m.bannergressUrl ? (
+            <a
+              href={m.bannergressUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Bannergress でミッションを見る ↗
+            </a>
+          ) : (
+            <span class="status-pill">Ingress ミッション審査・Bannergress 登録準備中</span>
+          )}
+          <a href={`${base}/about-ingress`} class="btn-subtle">
+            Ingress での歩き方を知る →
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script
+  is:inline
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    const mapEl = document.getElementById('walk-map');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    const waypoints = JSON.parse(mapEl.dataset.waypoints || '[]');
+    if (waypoints.length === 0) return;
+
+    const map = L.map('walk-map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors',
+    }).addTo(map);
+
+    const latlngs = waypoints.map((w) => [w.lat, w.lng]);
+    L.polyline(latlngs, {
+      color: '#1e3a5f',
+      weight: 4,
+      opacity: 0.78,
+      dashArray: '8 6',
+    }).addTo(map);
+
+    waypoints.forEach((wp, idx) => {
+      const color = wp.isHighlight ? '#b8432e' : '#3d6b59';
+      const radius = wp.isHighlight ? 9 : 6;
+      const marker = L.circleMarker([wp.lat, wp.lng], {
+        radius,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.95,
+      }).addTo(map);
+
+      const summary = wp.spotSummary ? `<p style="margin:6px 0 0;font-size:12px;">${wp.spotSummary}</p>` : '';
+      marker.bindPopup(
+        `<div style="min-width:180px;"><strong>${idx + 1}. ${wp.name}</strong>${summary}</div>`,
+      );
+    });
+
+    map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
+  });
+</script>
+
+<style>
+  .course-hero {
+    background: linear-gradient(180deg, #f3ede2 0%, #faf7f2 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 44px;
+  }
+
+  .breadcrumb {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .course-hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 8px;
+  }
+
+  .course-subtitle {
+    font-size: 1.05rem;
+    color: var(--moss);
+    font-weight: 500;
+    margin: 0 0 16px;
+  }
+
+  .course-lead {
+    max-width: 760px;
+    color: var(--ink-muted);
+    margin: 0 0 28px;
+  }
+
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .spec-strip dt {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .spec-strip dd {
+    margin: 4px 0 0;
+    font-weight: 700;
+    color: var(--indigo);
+    font-size: 0.96rem;
+  }
+
+  .section-block {
+    margin-top: 48px;
+  }
+
+  .section-note {
+    margin: -6px 0 14px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .walk-map {
+    width: 100%;
+    height: 440px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    z-index: 1;
+  }
+
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px clamp(20px, 4vw, 48px);
+    box-shadow: var(--shadow);
+  }
+
+  .story-content :global(h2) {
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 28px 0 16px;
+  }
+
+  .story-content :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .story-content :global(h3) {
+    font-size: 1.18rem;
+    color: var(--vermilion);
+    margin: 24px 0 10px;
+  }
+
+  .story-content :global(p) {
+    margin: 0 0 16px;
+  }
+
+  .spots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .spot-card {
+    display: flex;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .spot-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    color: #fff;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .spot-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .spot-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .spot-body p {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .spot-coord {
+    margin-bottom: 0 !important;
+    font-size: 0.8rem !important;
+  }
+
+  .tips-box {
+    background: #f3f7f5;
+    border: 1px solid #d4e3dc;
+    border-radius: var(--radius);
+    padding: 22px 26px;
+  }
+
+  .tips-box h3 {
+    color: var(--moss);
+    margin-bottom: 10px;
+  }
+
+  .tips-box ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.92rem;
+  }
+
+  .ingress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--indigo);
+    border-radius: var(--radius);
+    padding: 32px clamp(20px, 4vw, 36px);
+    box-shadow: var(--shadow);
+  }
+
+  .ingress-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .ingress-intro {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .banner-preview {
+    margin: 22px 0;
+    text-align: center;
+  }
+
+  .banner-preview img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .banner-preview figcaption {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .mission-list-details {
+    margin: 20px 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .mission-list-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--indigo);
+    font-size: 0.9rem;
+  }
+
+  .sub-mission-list {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    font-size: 0.86rem;
+  }
+
+  .sub-mission-list li {
+    margin-bottom: 8px;
+  }
+
+  .sub-mission-list strong {
+    display: block;
+    color: var(--ink);
+  }
+
+  .sub-mission-list span {
+    color: var(--ink-muted);
+  }
+
+  .ingress-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--indigo);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+  }
+
+  .status-pill {
+    display: inline-block;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+  }
+
+  .btn-subtle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vermilion);
+  }
+</style>

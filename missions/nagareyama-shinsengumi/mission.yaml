@@ -1,0 +1,218 @@
+slug: nagareyama-shinsengumi
+title: 流山本町・新選組と白みりんの歴史さんぽ
+subtitle: 江戸川の水運が育んだ商都と、幕末・近藤勇の最期の地をめぐる
+status: assets_ready
+areaId: nagareyama-honcho
+areaLabel: 千葉県流山市（流山本町）
+corridor: nagareyama
+startStation: 流山駅（流鉄流山線）
+endStation: 流山駅（流鉄流山線）
+eras:
+  - 江戸時代
+  - 幕末
+  - 明治・大正
+themes:
+  - 新選組
+  - 白みりん
+  - 江戸川水運
+  - 小林一茶
+bannerCount: 6
+summary: >-
+  白みりん発祥の地として栄え、幕末には新選組局長・近藤勇が最後の陣を構えた千葉県流山本町。
+  登録有形文化財の土蔵や見世蔵、小林一茶ゆかりの庭園、「流山」の地名伝承が残る赤城神社までを、
+  流山駅発着・約2.8kmの一筆書きでめぐる歴史まち歩きコースです。
+walkingTips:
+  - 流鉄流山線「流山駅」から徒歩スタート（TX「流山セントラルパーク駅」からも徒歩約15分またはバスで接続できます）。
+  - 旧流山街道沿いには古い土蔵を活かしたカフェや和菓子屋が多く、途中休憩にも最適です。
+  - 一茶双樹記念館や流山市立博物館の館内見学をする場合は、開館時間（概ね9:00〜17:00・月曜休館が多い）を事前にご確認ください。
+estimatedMinutes: 60
+bannerArtCaption: >-
+  白みりんの土蔵、赤城神社の大しめ縄、夕暮れの江戸川を行く高瀬舟、そして新選組ゆかりの商家と桜を一枚の浮世絵風パノラマに描いた6連バナーアート。
+createdAt: "2026-11-28"
+updatedAt: "2026-11-28"
+missions:
+  - order: 1
+    title: "[1/6] 流山歴史さんぽ - 流山駅と白みりん"
+    description: "流山駅から白みりん発祥のまち・流山本町へ。江戸川水運で栄えた醸造文化の入口をたどります。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 流鉄流山線 流山駅
+        lat: 35.85675
+        lng: 139.90350
+        action: hack
+        era: 明治・大正
+        isHighlight: true
+        spotSummary: "1916年（大正5年）開業。白みりんを運ぶために地元の有志が出資して敷設した流鉄流山線の終着駅。レトロな木造駅舎の風情が残ります。"
+      - name: 流山小学校前・旧街道入口
+        lat: 35.85620
+        lng: 139.90160
+        action: hack
+        spotSummary: "駅から西へ進むと、かつて江戸川の水運と結びついた旧流山街道の本町通りに入ります。"
+      - name: 流山本町 白みりんの歴史案内
+        lat: 35.85510
+        lng: 139.89960
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "江戸後期、流山で澄んだ黄金色の「白みりん」が誕生。高瀬舟で江戸へ運ばれ、蕎麦つゆや蒲焼など江戸前料理の礎を築きました。"
+      - name: 旧秋元本家・本町通り南
+        lat: 35.85430
+        lng: 139.89920
+        action: hack
+        spotSummary: "みりん醸造で栄えた豪商たちの面影が、格子戸や白壁の蔵に今も色濃く残るエリアです。"
+
+  - order: 2
+    title: "[2/6] 流山歴史さんぽ - 近藤勇陣屋跡"
+    description: "慶応4年4月、新選組局長・近藤勇が最後の本陣を置いた長岡屋跡と、本町の歴史的建造物をめぐります。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 近藤勇陣屋跡
+        lat: 35.85485
+        lng: 139.89845
+        action: hack
+        era: 幕末
+        isHighlight: true
+        spotSummary: "慶応4年（1868年）4月、甲州勝沼の敗戦後に再起を図った新選組が本陣を置いた長岡屋跡。新政府軍に包囲され、近藤勇が自ら出頭した歴史的現場です。"
+      - name: 閻魔堂（本町）
+        lat: 35.85545
+        lng: 139.89890
+        action: hack
+        era: 江戸時代
+        spotSummary: "旧街道沿いに佇む小さな御堂。商都・流山の人々の暮らしと信仰を見守り続けてきました。"
+      - name: 蔵のカフェ＋ギャラリー灯環（旧笹屋土蔵）
+        lat: 35.85605
+        lng: 139.89935
+        action: hack
+        era: 明治・大正
+        isHighlight: true
+        spotSummary: "明治22年建築の土蔵を再生した国登録有形文化財。重厚な黒漆喰と観音開きの扉が往時の繁栄を物語ります。"
+      - name: 本町切り絵行灯通り
+        lat: 35.85685
+        lng: 139.89955
+        action: hack
+        spotSummary: "商家や古民家の軒先に、それぞれの屋号や歴史をモチーフにした切り絵行灯が並ぶ風情ある通り。"
+
+  - order: 3
+    title: "[3/6] 流山歴史さんぽ - 見世蔵と富士塚"
+    description: "登録有形文化財の茶舗や呉服店、そして江戸時代の富士信仰を伝える浅間神社の富士塚を訪ねます。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 寺田園茶舗（見世蔵）
+        lat: 35.85735
+        lng: 139.89970
+        action: hack
+        era: 明治・大正
+        isHighlight: true
+        spotSummary: "明治22年（1889年）建築の重厚な見世蔵。国登録有形文化財に指定されており、現在もお茶の香りが漂う現役の商家です。"
+      - name: 呉服新川屋店舗
+        lat: 35.85780
+        lng: 139.89985
+        action: hack
+        era: 明治・大正
+        spotSummary: "明治23年建築の登録有形文化財。明治期の本町商家の典型的な町家建築を間近に見ることができます。"
+      - name: 浅間神社（流山富士塚）
+        lat: 35.85845
+        lng: 139.90010
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "境内には富士山から運んだ溶岩で築かれた立派な富士塚（浅間山）があり、江戸時代の庶民の富士講信仰を今に伝えています。"
+      - name: 本町北・旧河岸道
+        lat: 35.85895
+        lng: 139.89890
+        action: hack
+        spotSummary: "浅間神社から江戸川方面へ抜ける静かな路地。かつて荷車が往来した河岸への道です。"
+
+  - order: 4
+    title: "[4/6] 流山歴史さんぽ - 一茶双樹記念館"
+    description: "俳人・小林一茶が度々滞在した豪商・秋元双樹の旧宅と、江戸川水運の河岸跡を歩きます。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 一茶双樹記念館
+        lat: 35.85945
+        lng: 139.89775
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "白みりん創始者の一人で俳人でもあった五代目秋元三左衛門（双樹）の旧宅跡。小林一茶は晩年までに数十回もここを訪れ、数々の名句を残しました。"
+      - name: 江戸川河岸跡（加岸）
+        lat: 35.86020
+        lng: 139.89610
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "江戸川の水運を支えた河岸の跡地。かつては高瀬舟が帆を連ね、流山の白みりんや米、薪炭を江戸・日本橋方面へと運びました。"
+      - name: 江戸川スーパー堤防遊歩道
+        lat: 35.86150
+        lng: 139.89620
+        action: hack
+        spotSummary: "開放的な江戸川の土手道。天気が良い日は遠く富士山や筑波山を望むことができます。"
+      - name: 光明院参道入口
+        lat: 35.86240
+        lng: 139.89790
+        action: hack
+        spotSummary: "江戸川沿いから少し内陸へ入り、流山の地名伝説が残る赤城山（小高い丘）へ向かいます。"
+
+  - order: 5
+    title: "[5/6] 流山歴史さんぽ - 地名伝承の赤城神社"
+    description: "「流山」の地名の由来となった赤城神社へ。圧巻の大しめ縄と古木に囲まれた静寂の丘を巡ります。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 光明院
+        lat: 35.86265
+        lng: 139.89880
+        action: hack
+        era: 江戸時代
+        spotSummary: "赤城神社の別当寺であった古刹。静かな境内に古い石仏や庚申塔が佇みます。"
+      - name: 赤城神社 一の鳥居
+        lat: 35.86320
+        lng: 139.89960
+        action: hack
+        spotSummary: "急な石段を見上げる参道入口。ここを登りきると、町の喧騒を忘れる鎮守の森が広がります。"
+      - name: 赤城神社（大しめ縄・流山由来地）
+        lat: 35.86365
+        lng: 139.90015
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "大洪水の際、上州赤城山の一部（あるいは御神札）が流れ着いて小山になったことから「流山」の名が付いたと伝わる古社。毎年10月に氏子が編み上げる巨大な大しめ縄は圧巻です。"
+      - name: 赤城保存樹林・東参道
+        lat: 35.86310
+        lng: 139.90120
+        action: hack
+        spotSummary: "鬱蒼とした保存樹林を抜け、流山の歴史を体系的に学べる博物館方面へと下ります。"
+
+  - order: 6
+    title: "[6/6] 流山歴史さんぽ - 博物館と帰路"
+    description: "流山市立博物館で土地の記憶を振り返り、歴史さんぽの終着点・流山駅へと戻ります。"
+    missionType: sequential
+    creatorStatus: draft
+    waypoints:
+      - name: 流山市立博物館
+        lat: 35.86180
+        lng: 139.90225
+        action: hack
+        era: 江戸時代
+        isHighlight: true
+        spotSummary: "江戸川の水運、白みりん醸造の道具、新選組と流山の関わりなどを実物資料とジオラマでわかりやすく展示する郷土博物館。"
+      - name: 杜のアトリエ黎明（秋元家別邸跡）
+        lat: 35.85990
+        lng: 139.90285
+        action: hack
+        era: 明治・大正
+        spotSummary: "かつてのみりん醸造家・秋元家の別邸跡に建つ文化施設。緑豊かな庭園が散歩の疲れを癒やしてくれます。"
+      - name: 流山街道・根郷の角
+        lat: 35.85820
+        lng: 139.90330
+        action: hack
+        spotSummary: "昔ながらの住宅地と商店が混じり合う通りを抜け、流鉄の線路沿いへと戻ります。"
+      - name: 流山駅（ゴール）
+        lat: 35.85680
+        lng: 139.90355
+        action: hack
+        spotSummary: "お疲れさまでした！約2.8kmの歴史さんぽのゴール。駅前でカラフルな流鉄の車両を見送りながら一息つきましょう。"

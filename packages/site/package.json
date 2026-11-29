@@ -1,0 +1,19 @@
+{
+  "name": "@ihm/site",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@ihm/core": "*",
+    "astro": "^5.5.4",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

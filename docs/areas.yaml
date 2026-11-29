@@ -1,0 +1,133 @@
+# 対象エリア定義（流山・新中野・通勤ルートおよび各駅から30分圏内の歴史散歩候補）
+areas:
+  # === 流山エリア ===
+  - id: nagareyama-honcho
+    name: 流山本町（流山駅・平和台駅）
+    corridor: nagareyama
+    station: 流山駅（流鉄流山線） / 流山セントラルパーク駅（TX）
+    lat: 35.8565
+    lng: 139.9022
+    radiusMeters: 1500
+    themes: ["新選組", "白みりん", "江戸川水運", "旧流山街道"]
+    notes: "近藤勇陣屋跡、一茶双樹記念館、浅間神社など徒歩圏に史跡が集中"
+
+  - id: nagareyama-otakanomori
+    name: 流山おおたかの森・駒木周辺
+    corridor: nagareyama
+    station: 流山おおたかの森駅（TX）
+    lat: 35.8719
+    lng: 139.9250
+    radiusMeters: 1800
+    themes: ["諏訪神社", "成顕寺", "旧日光東往還"]
+
+  # === TX 沿線（途中下車・30分圏内） ===
+  - id: asakusa
+    name: 浅草・今戸・待乳山
+    corridor: tx
+    station: 浅草駅（TX）
+    lat: 35.7148
+    lng: 139.7967
+    radiusMeters: 1500
+    themes: ["浅草寺", "江戸下町", "隅田川", "奥浅草"]
+
+  - id: minami-senju
+    name: 南千住・千住宿
+    corridor: tx
+    station: 南千住駅（TX）
+    lat: 35.7334
+    lng: 139.7991
+    radiusMeters: 1500
+    themes: ["日光街道千住宿", "回向院", "素盞雄神社", "松尾芭蕉"]
+
+  - id: shin-okachimachi
+    name: 新御徒町・下谷・佐竹商店街
+    corridor: tx-oedo
+    station: 新御徒町駅（TX / 大江戸線）
+    lat: 35.7073
+    lng: 139.7820
+    radiusMeters: 1400
+    themes: ["御徒組", "佐竹藩上屋敷", "鳥越神社", "下谷神社"]
+
+  # === 都営大江戸線 沿線（新御徒町〜新宿西口＋30分圏内） ===
+  - id: hongo-kasuga
+    name: 本郷三丁目・春日・小石川
+    corridor: oedo
+    station: 本郷三丁目駅 / 春日駅（大江戸線）
+    lat: 35.7067
+    lng: 139.7599
+    radiusMeters: 1500
+    themes: ["文豪の街", "東京大学赤門", "湯島天神", "小石川後楽園"]
+
+  - id: kagurazaka-ushigome
+    name: 牛込神楽坂・飯田橋
+    corridor: oedo
+    station: 牛込神楽坂駅 / 飯田橋駅（大江戸線）
+    lat: 35.7014
+    lng: 139.7385
+    radiusMeters: 1400
+    themes: ["江戸城外濠", "花街の歴史", "赤城神社", "毘沙門天善國寺"]
+
+  - id: wakamatsu-kawada
+    name: 若松河田・牛込柳町
+    corridor: oedo
+    station: 若松河田駅 / 牛込柳町駅（大江戸線）
+    lat: 35.6991
+    lng: 139.7185
+    radiusMeters: 1400
+    themes: ["小笠原伯爵邸", "夏目漱石山房", "抜弁天", "旗本屋敷跡"]
+
+  - id: ryogoku-kuramae
+    name: 蔵前・両国（新御徒町から1〜2駅）
+    corridor: oedo-nearby
+    station: 蔵前駅 / 両国駅（大江戸線）
+    lat: 35.6962
+    lng: 139.7932
+    radiusMeters: 1500
+    themes: ["浅草御蔵", "忠臣蔵", "大相撲", "回向院"]
+
+  # === 新宿・丸の内線 沿線（新中野・職場周辺） ===
+  - id: shinjuku-nishi
+    name: 新宿西口・成子坂・十二社
+    corridor: oedo-marunouchi
+    station: 新宿西口駅（大江戸線） / 西新宿駅（丸の内線）
+    lat: 35.6927
+    lng: 139.6937
+    radiusMeters: 1400
+    themes: ["青梅街道", "成子天神社", "熊野神社", "淀橋浄水場跡"]
+
+  - id: shin-nakano
+    name: 新中野・鍋屋横丁・宝仙寺
+    corridor: marunouchi
+    station: 新中野駅（丸の内線）
+    lat: 35.6975
+    lng: 139.6693
+    radiusMeters: 1500
+    themes: ["青梅街道", "鍋屋横丁", "宝仙寺", "中野長者伝説", "杉山公園"]
+
+  - id: nakano-koenji
+    name: 中野・新井薬師・高円寺（新中野から30分圏内）
+    corridor: marunouchi-nearby
+    station: 中野駅 / 新高円寺駅
+    lat: 35.7074
+    lng: 139.6658
+    radiusMeters: 1600
+    themes: ["新井薬師梅照院", "中野囲町（お犬囲い）", "桃園川暗渠"]
+
+  # === 常磐線・流山から30分圏内 ===
+  - id: matsudo-tojo
+    name: 松戸宿・戸定邸（流山から30分圏内）
+    corridor: nagareyama-nearby
+    station: 松戸駅
+    lat: 35.7844
+    lng: 139.9006
+    radiusMeters: 1500
+    themes: ["水戸街道松戸宿", "徳川昭武・戸定邸", "矢切の渡し"]
+
+  - id: shibamata
+    name: 柴又・帝釈天（新御徒町・流山から30分圏内）
+    corridor: nearby
+    station: 柴又駅
+    lat: 35.7565
+    lng: 139.8753
+    radiusMeters: 1400
+    themes: ["柴又帝釈天", "山本亭", "矢切の渡し", "江戸川堤"]
