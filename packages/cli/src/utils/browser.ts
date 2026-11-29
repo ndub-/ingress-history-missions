@@ -13,9 +13,9 @@ export async function launchUserBrowser(
 
   const baseOptions = {
     headless: false,
-    viewport: { width: 1440, height: 900 },
+    viewport: null as null,
     ignoreDefaultArgs: ['--enable-automation'],
-    args: ['--disable-blink-features=AutomationControlled'],
+    args: ['--disable-blink-features=AutomationControlled', '--start-maximized'],
   };
 
   const candidates: Array<'chrome' | 'msedge' | undefined> =
