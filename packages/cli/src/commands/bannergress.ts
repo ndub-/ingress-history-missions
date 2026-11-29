@@ -29,21 +29,31 @@ export async function runBannergress(slug: string): Promise<void> {
 
   const context = await launchUserBrowser(profileDir);
 
-  const page = context.pages()[0] ?? (await context.newPage());
-
   await context.addInitScript((data: typeof summaryData) => {
-    const mount = () => {
+    const el = <K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      styles: Partial<CSSStyleDeclaration> = {},
+      text?: string,
+    ): HTMLElementTagNameMap[K] => {
+      const node = document.createElement(tag);
+      Object.assign(node.style, styles);
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const ensureMounted = () => {
+      if (!location.hostname.includes('bannergress.com')) return;
+      if (!document.body) return;
       if (document.getElementById('ihm-bg-panel')) return;
-      const panel = document.createElement('div');
-      panel.id = 'ihm-bg-panel';
-      Object.assign(panel.style, {
+
+      const panel = el('div', {
         position: 'fixed',
         top: '12px',
         right: '12px',
         width: '320px',
         maxHeight: '85vh',
         overflowY: 'auto',
-        zIndex: '999999',
+        zIndex: '2147483647',
         background: '#161b26',
         color: '#f5f2eb',
         border: '1px solid #38bdf8',
@@ -51,42 +61,82 @@ export async function runBannergress(slug: string): Promise<void> {
         padding: '12px',
         fontFamily: 'sans-serif',
         fontSize: '12px',
+        lineHeight: '1.45',
         boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
       });
-      panel.innerHTML = `
-        <strong style="color:#7dd3fc;">IHM Bannergress Helper</strong>
-        <div style="margin-top:8px;">
-          <div style="color:#9ca3af;">バナータイトル</div>
-          <div style="background:#0f131c;padding:4px 6px;border-radius:4px;margin:2px 0;">${data.title}</div>
-          <button id="bg-copy-title" style="cursor:pointer;font-size:11px;">コピー</button>
-        </div>
-        <div style="margin-top:8px;">
-          <div style="color:#9ca3af;">説明文</div>
-          <div style="background:#0f131c;padding:4px 6px;border-radius:4px;margin:2px 0;white-space:pre-wrap;">${data.description}</div>
-          <button id="bg-copy-desc" style="cursor:pointer;font-size:11px;">コピー</button>
-        </div>
-        <div style="margin-top:8px;">
-          <div style="color:#9ca3af;">ミッション順 (${data.bannerCount}連)</div>
-          <div style="background:#0f131c;padding:6px;border-radius:4px;font-size:11px;line-height:1.5;">
-            ${data.missionTitles.join('<br/>')}
-          </div>
-        </div>
-      `;
+      panel.id = 'ihm-bg-panel';
+
+      panel.appendChild(el('strong', { color: '#7dd3fc' }, 'IHM Bannergress Helper'));
+
+      const addBlock = (label: string, val: string) => {
+        const wrap = el('div', { marginTop: '8px' });
+        wrap.appendChild(el('div', { color: '#9ca3af', fontSize: '11px' }, label));
+        wrap.appendChild(
+          el(
+            'div',
+            {
+              background: '#0f131c',
+              padding: '5px 7px',
+              borderRadius: '4px',
+              margin: '2px 0',
+              whiteSpace: 'pre-wrap',
+            },
+            val,
+          ),
+        );
+        const btn = el(
+          'button',
+          {
+            cursor: 'pointer',
+            fontSize: '11px',
+            padding: '3px 8px',
+            borderRadius: '4px',
+            border: '1px solid #475569',
+            background: '#1e293b',
+            color: '#f8fafc',
+          },
+          'コピー',
+        );
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(val).catch(() => {});
+        });
+        wrap.appendChild(btn);
+        panel.appendChild(wrap);
+      };
+
+      addBlock('バナータイトル', data.title);
+      addBlock('説明文', data.description);
+
+      const listWrap = el('div', { marginTop: '8px' });
+      listWrap.appendChild(
+        el('div', { color: '#9ca3af', fontSize: '11px' }, `ミッション順 (${data.bannerCount}連)`),
+      );
+      const listBox = el('div', {
+        background: '#0f131c',
+        padding: '6px',
+        borderRadius: '4px',
+        fontSize: '11px',
+        lineHeight: '1.5',
+      });
+      for (const title of data.missionTitles) {
+        listBox.appendChild(el('div', {}, title));
+      }
+      listWrap.appendChild(listBox);
+      panel.appendChild(listWrap);
+
       document.body.appendChild(panel);
-      panel.querySelector('#bg-copy-title')?.addEventListener('click', () => {
-        navigator.clipboard.writeText(data.title);
-      });
-      panel.querySelector('#bg-copy-desc')?.addEventListener('click', () => {
-        navigator.clipboard.writeText(data.description);
-      });
     };
+
     if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', mount);
+      window.addEventListener('DOMContentLoaded', ensureMounted);
     } else {
-      mount();
+      ensureMounted();
     }
+    setInterval(ensureMounted, 1500);
   }, summaryData);
 
+  const page = context.pages()[0] ?? (await context.newPage());
   await page.goto('https://bannergress.com/banners/new', { waitUntil: 'domcontentloaded' });
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
