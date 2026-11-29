@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
-import { chromium } from 'playwright';
 import { findRepoRoot, loadMissionBySlug } from '@ihm/core';
+import { launchUserBrowser } from '../utils/browser.js';
 
 export async function runBannergress(slug: string): Promise<void> {
   const repoRoot = findRepoRoot();
@@ -27,10 +27,7 @@ export async function runBannergress(slug: string): Promise<void> {
   console.log('2. 右上の補助パネルからバナー名・説明文・各ミッション名をコピーして登録を進めます。');
   console.log('3. 登録完了後、発行された Bannergress URL を mission.yaml の bannergressUrl に記録してください。\n');
 
-  const context = await chromium.launchPersistentContext(profileDir, {
-    headless: false,
-    viewport: { width: 1440, height: 900 },
-  });
+  const context = await launchUserBrowser(profileDir);
 
   const page = context.pages()[0] ?? (await context.newPage());
 

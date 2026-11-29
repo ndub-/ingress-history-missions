@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
-import { chromium } from 'playwright';
 import { findRepoRoot, loadMissionBySlug, type SubMission } from '@ihm/core';
+import { launchUserBrowser } from '../utils/browser.js';
 
 interface MissionPayload {
   order: number;
@@ -57,10 +57,7 @@ export async function runCreator(slug: string, options: { mission?: string }): P
   console.log('2. 画面右上に表示される補助パネルから、各ミッションの自動入力・コピー・座標検索を行えます。');
   console.log('3. 各ミッションのポータル配置と最終 Submit は必ず目視確認して押してください。\n');
 
-  const context = await chromium.launchPersistentContext(profileDir, {
-    headless: false,
-    viewport: { width: 1440, height: 900 },
-  });
+  const context = await launchUserBrowser(profileDir);
 
   const page = context.pages()[0] ?? (await context.newPage());
 
